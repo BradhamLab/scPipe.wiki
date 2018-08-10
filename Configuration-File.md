@@ -1,0 +1,23 @@
+As scPipe utilizes SnakeMake, the pipeline requires a `.yaml` configuration file in order to run. The expected fields for the configuration file are listed below.
+
+
+```
+data_dir: {directory containing sample sub-directories with fastq files}
+output_dir: {directory to hold all output folders/files}
+log_dir: {directory to hold all log files for analysis steps}
+sample_regex: {regex pattern to extract sample names/ids from directory names}
+end_denote:
+  {string denoter for forward direction}: forward
+  {string denoter for backward direction}: backward
+fastp_params: {extra parameters for fastp quality control}
+treatment_regex: {list of regex patterns to extract experimental treatments from sample names}
+bad_threshold: {number of reads to be considered 'bad', default is 50000}
+ugly_threshold: {number of reads to be considered 'ugly', default is 250000}
+genome_dir: {file path for genome index created by STAR}
+gtf: {genome annotations in GTF format}
+genome_fasta: {fasta file of genomic sequences}
+read_length: {length of reads, x2 read length for paired ends}
+star_est_ChrBinsNbits: {whether to estimate the parameter ChrBinsNBits during genome indexing}
+star_genome_params: ''
+star_align_params: '--runThreadN 2'
+```
