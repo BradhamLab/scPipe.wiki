@@ -18,6 +18,6 @@ gtf: {genome annotations in GTF format}
 genome_fasta: {fasta file of genomic sequences}
 read_length: {length of reads, x2 read length for paired ends}
 star_est_ChrBinsNbits: {whether to estimate the parameter ChrBinsNBits during genome indexing}
-star_genome_params: ''
-star_align_params: '--runThreadN 2'
+star_genome_params: {extra parameters to include in STAR genome indexing}
+star_align_params: {extra paramters to include in STAR read alignment}
 ```
