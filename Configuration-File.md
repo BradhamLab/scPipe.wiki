@@ -1,4 +1,30 @@
+## Introduction
+
 As scPipe uses SnakeMake as its workflow manager. To configure runs, SnakeMake generally requires a configuration file: scPipe requires two. The first configuration file, `config.yaml` (found in the `files` subdirectory) points to a run-specific configuration file, and specifies the desired output from the current run. This allows users to have multiple configuration files for different runs, without the need to continually re-write large configuration files, or point SnakeMake to different files. The expected format for both this "master" configuration file, and the run-specific configuration file are detailed below.
+
+### Master Configuration File
+
+The master configuration file for scPipe should be a `.yaml` file with the name `config.yaml`. It should be located in the `files` subdirectory from the top of the directory. The file expected two entries:
+
+- **config**
+
+  - File path pointing to a run-specific configuration file. Run specific configuration files should also be `.yaml`    files; however, as their location is user-specified, they can be located wherever you like.
+
+  - Example:
+    - ```config: "/home/dakota/scPipe/files/pilot_data_config.yaml"```
+
+- **output**
+
+  - Keyword denoting desired output from run. The keyword specifies how much of the workflow to execute before stopping. This is useful when you have multiple sets of `fastq` files from different datasets, wish to process/align them separately, and then combine the data at the count matrix level.
+
+  - Example:
+    - ```output: "count_matrix"```
+
+  - Keywords:
+    - **alignment**: run qc and alignment steps. Final output will be a read count file for each individual sample.
+    - **count_matrix**: combine single counts files into a count matrix. Final output will be a .csv file of the matrix.
+    - **multiqc**: run multiqc for qc, alignment, and quantification steps. Output is a directory containing multiqc output.
+    - **metadata**: extract metadata from sample names in the count matrix. 
 
 
 ```
