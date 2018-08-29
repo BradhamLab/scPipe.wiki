@@ -31,6 +31,12 @@ The master configuration file for scPipe should be a `.yaml` file with the name 
     - **imputed**: count matrix with imputed zero values. This is the last step of the pipeline, and will result in the same output as passing 'final'
     - **final**: run through the entire pipeline.
 
+## Run-specific Configuration File
+
+The run-specific configuration file contains largely dataset-dependent parameters required by many of the tools used within the pipeline. The file should a `.yaml` file, though because the master configuration file points directly to it, you can place it anywhere on your computer. Many parameters are nested within groups to make the file less unwieldy.
+
+1. **dirs**
+The key entry in the run-specific configuration file contains all the directories required for scPipe to run.
 
 ```
 data_dir: {directory containing sample sub-directories with fastq files}
