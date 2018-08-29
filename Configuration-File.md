@@ -1,4 +1,4 @@
-As scPipe utilizes SnakeMake, the pipeline requires a `.yaml` configuration file in order to run. The expected fields for the configuration file are listed below.
+As scPipe uses SnakeMake as its workflow manager. To configure runs, SnakeMake generally requires a configuration file: scPipe requires two. The first configuration file, `config.yaml` (found in the `files` subdirectory) points to a run-specific configuration file, and specifies the desired output from the current run. This allows users to have multiple configuration files for different runs, without the need to continually re-write large configuration files, or point SnakeMake to different files. The expected format for both this "master" configuration file, and the run-specific configuration file are detailed below.
 
 
 ```
