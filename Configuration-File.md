@@ -24,7 +24,12 @@ The master configuration file for scPipe should be a `.yaml` file with the name 
     - **alignment**: run qc and alignment steps. Final output will be a read count file for each individual sample.
     - **count_matrix**: combine single counts files into a count matrix. Final output will be a .csv file of the matrix.
     - **multiqc**: run multiqc for qc, alignment, and quantification steps. Output is a directory containing multiqc output.
-    - **metadata**: extract metadata from sample names in the count matrix. 
+    - **metadata**: extract metadata, using user-provided regular expressions, from sample names in the count matrix.
+    - **combined**: combine count matrices from different alignment runs.
+    - **filtered**: quality controlled count matrix, with empty cells and lowly expressed genes filtered out.
+    - **normalized**: count matrix with values normalized between samples with batch effects removed.
+    - **imputed**: count matrix with imputed zero values. This is the last step of the pipeline, and will result in the same output as passing 'final'
+    - **final**: run through the entire pipeline.
 
 
 ```
